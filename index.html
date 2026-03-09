@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Kompetensi Akademik - 50 Soal Matematika Kelas 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #000000; 
+            color: #ffffff; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+        }
+        .glass { 
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 16px; 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); 
+        }
+        .glass-dark { 
+            background: rgba(0, 0, 0, 0.3); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 12px; 
+        }
+        .option-card { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 12px; 
+            padding: 14px 16px; 
+            margin-bottom: 10px; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .option-card:hover { 
+            background: rgba(255, 255, 255, 0.1); 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); 
+        }
+        .option-card.selected { 
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2)); 
+            border: 2px solid #6366f1; 
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3); 
+        }
+        .option-indicator { 
+            width: 32px; 
+            height: 32px; 
+            border-radius: 50%; 
+            background: rgba(255, 255, 255, 0.1); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: 700; 
+            margin-right: 12px; 
+            flex-shrink: 0; 
+            transition: all 0.2s; 
+        }
+        .option-card:hover .option-indicator { 
+            background: rgba(99, 102, 241, 0.2); 
+            transform: scale(1.1); 
+        }
+        .option-card.selected .option-indicator { 
+            background: #6366f1; 
+            color: white; 
+        }
+        .check-icon { 
+            position: absolute; 
+            top: 12px; 
+            right: 12px; 
+            width: 20px; 
+            height: 20px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            opacity: 0; 
+            transform: scale(0); 
+            transition: all 0.2s; 
+        }
+        .option-card.selected .check-icon { 
+            opacity: 1; 
+            transform: scale(1); 
+            background: #6366f1; 
+            color: white; 
+        }
+        .question-card { 
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            border-radius: 20px; 
+            padding: 24px; 
+            margin-bottom: 20px; 
+            position: relative; 
+            overflow: hidden; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); 
+        }
+        .question-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            height: 3px; 
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #f97316, #6366f1); 
+            background-size: 200% 200%; 
+            animation: gradientMove 4s linear infinite; 
+        }
+        @keyframes gradientMove { 
+            0% { transform: translateX(0); } 
+            100% { transform: translateX(100%); } 
+        }
+        .progress-bar { 
+            height: 6px; 
+            background: rgba(255, 255, 255, 0.1); 
+            border-radius: 10px; 
+            overflow: hidden; 
+            position: relative; 
+        }
+        .progress-fill { 
+            height: 100%; 
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899); 
+            border-radius: 10px; 
+            position: relative; 
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .progress-fill::after { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent); 
+            animation: shimmer 2s infinite; 
+        }
+        @keyframes shimmer { 
+            0% { transform: translateX(-100%); } 
+            100% { transform: translateX(100%); } 
+        }
+        .modal { 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(0, 0, 0, 0.9); 
+            backdrop-filter: blur(10px); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 1000; 
+            padding: 20px; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: all 0.3s; 
+        }
+        .modal.active { 
+            opacity: 1; 
+            visibility: visible; 
+        }
+        .modal-content { 
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            border-radius: 24px; 
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); 
+            max-width: 90%; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            transform: translateY(-50px) scale(0.95); 
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+        }
+        .modal.active .modal-content { 
+            transform: translateY(0) scale(1); 
+        }
+        .btn-glass { 
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            border-radius: 12px; 
+            padding: 10px 20px; 
+            font-weight: 600; 
+            color: white; 
+            transition: all 0.2s; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-glass:hover { 
+            background: rgba(255, 255, 255, 0.15); 
+            transform: translateY(-1px); 
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); 
+        }
+        .btn-glass.primary { 
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2)); 
+            border-color: rgba(99, 102, 241, 0.3); 
+            color: white; 
+        }
+        .btn-glass.primary:hover { 
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3)); 
+        }
+        .btn-glass.success { 
+            background: rgba(34, 197, 94, 0.2); 
+            border-color: rgba(34, 197, 94, 0.3); 
+            color: white; 
+        }
+        .btn-glass.success:hover { 
+            background: rgba(34, 197, 94, 0.3); 
+        }
+        .btn-finish { 
+            background: linear-gradient(135deg, #22c55e, #16a34a); 
+            border: none; 
+            border-radius: 12px; 
+            padding: 16px 40px; 
+            font-weight: 700; 
+            color: white; 
+            font-size: 1.1rem; 
+            transition: all 0.3s; 
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4); 
+        }
+        .btn-finish:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 40px rgba(34, 197, 94, 0.5); 
+        }
+        .input-glow:focus { 
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3), 0 10px 30px rgba(0, 0, 0, 0.2); 
+        }
+        .timer-badge { 
+            background: linear-gradient(135deg, #ef4444, #dc2626); 
+            border-radius: 20px; 
+            padding: 8px 16px; 
+            font-family: 'Courier New', monospace; 
+            font-weight: 700; 
+            font-size: 16px; 
+            letter-spacing: 1px; 
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4); 
+        }
+        .disabled { 
+            opacity: 0.5; 
+            cursor: not-allowed; 
+        }
+        .disabled:hover { 
+            transform: none !important; 
+            box-shadow: none !important; 
+        }
+        @media (max-width: 768px) {
+            .modal-content { 
+                margin: 10px; 
+                max-width: 95%; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-2xl w-full">
+            <div class="glass rounded-3xl p-8 md:p-12 text-center">
+                <div class="mb-8">
+                    <div class="inline-block p-6 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-3xl mb-6">
+                        <i class="fas fa-brain text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500">
+                        LATIHAN SOAL MATEMATIKA KELAS 6
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-2">©Create By RAFKAH ILAHUDE</p>
+                    <p class="text-lg text-gray-400">FPB & KPK • Kubus & Balok • Diskon • Jarak-Waktu-Kecepatan • Operasi Hitung</p>
+                </div>
+
+                <div class="space-y-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider mb-3 text-gray-300 text-left">
+                            <i class="fas fa-user mr-2"></i> Nama Lengkap
+                        </label>
+                        <input type="text" id="nama-siswa" class="w-full p-4 glass-dark rounded-xl text-white placeholder-gray-400 input-glow transition-all" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider mb-3 text-gray-300 text-left">
+                            <i class="fas fa-school mr-2"></i> Asal Sekolah
+                        </label>
+                        <input type="text" id="asal-sekolah" class="w-full p-4 glass-dark rounded-xl text-white placeholder-gray-400 input-glow transition-all" placeholder="Contoh: SDN 01 Jakarta">
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="startQuiz()" class="btn-glass primary w-full sm:w-auto px-8 py-4 text-lg">
+                        <i class="fas fa-play-circle mr-2"></i>
+                        MULAI TES
+                    </button>
+                    <button onclick="showInstructions()" class="btn-glass secondary w-full sm:w-auto px-8 py-4 text-lg">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Petunjuk
+                    </button>
+                </div>
+
+                <div class="mt-8 text-center text-sm text-gray-400">
+                    <i class="fas fa-shield-alt mr-2"></i> Sistem dilengkapi dengan keamanan anti-cheating
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hidden min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="glass rounded-2xl p-6 mx-4 mt-4 mb-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2">
+                            <i class="fas fa-clock"></i>
+                            Sisa Waktu
+                        </span>
+                        <div class="timer-badge" id="timer">45:00</div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-300">
+                        <span><i class="fas fa-user mr-2"></i><strong id="display-nama">-</strong></span>
+                        <span class="hidden md:inline">•</span>
+                        <span class="md:hidden"><br></span>
+                        <span><i class="fas fa-school mr-2"></i><strong id="display-sekolah">-</strong></span>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="text-2xl font-black mb-2">
+                        <span class="text-gray-300">Soal</span> <span id="current-question" class="text-white">1</span>
+                        <span class="text-gray-500">/</span> <span id="total-questions" class="text-white">50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-4">
+                <div class="flex justify-between text-sm text-gray-300 mb-2">
+                    <span>Progress</span>
+                    <span id="progress-text">2%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width: 2%"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content - Hanya Soal -->
+        <div class="flex-1 flex items-center justify-center px-4 pb-8">
+            <div class="w-full max-w-4xl">
+                <div class="question-card">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2">
+                            <i class="fas fa-hashtag"></i>
+                            Nomor <span id="question-number">1</span>
+                        </span>
+                        <span class="text-gray-400 text-sm">Matematika</span>
+                    </div>
+                    
+                    <div id="question-text" class="text-xl md:text-2xl font-medium text-gray-100 leading-relaxed mb-8">
+                        <!-- Question will appear here -->
+                    </div>
+
+                    <div id="options-container" class="space-y-4">
+                        <!-- Options will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                    <!-- Left: Previous and Next -->
+                    <div class="flex gap-3 w-full sm:w-auto">
+                        <button onclick="prevQuestion()" id="prev-btn" class="btn-glass flex-1 sm:flex-initial px-8 py-4 text-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            SEBELUMNYA
+                        </button>
+                        <button onclick="nextQuestion()" id="next-btn" class="btn-glass flex-1 sm:flex-initial px-8 py-4 text-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                            SELANJUTNYA
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Middle: Mark and Skip -->
+                    <div class="flex gap-3 w-full sm:w-auto justify-center">
+                        <button onclick="markForReview()" id="mark-btn" class="btn-glass flex-1 sm:flex-initial px-6 py-4" title="Tandai untuk ditinjau">
+                            <i class="fas fa-flag"></i>
+                        </button>
+                        <button onclick="skipQuestion()" class="btn-glass flex-1 sm:flex-initial px-6 py-4" title="Lewati soal">
+                            <i class="fas fa-forward"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Right: Finish -->
+                    <button onclick="submitQuiz()" class="btn-finish w-full sm:w-auto px-12 py-4 text-lg">
+                        <i class="fas fa-flag-checkered mr-2"></i>
+                        SELESAI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal - Lengkap dengan Statistik, Peta, Aksi -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content p-8 md:p-12 max-w-6xl">
+            <div class="text-center mb-10">
+                <div class="inline-block p-6 bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-full mb-6">
+                    <i class="fas fa-medal text-7xl text-yellow-400"></i>
+                </div>
+                <h2 class="text-4xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">
+                    TES SELESAI!
+                </h2>
+                <p class="text-xl text-gray-300">Berikut hasil Anda</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+                <!-- Score Cards -->
+                <div class="lg:col-span-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass rounded-2xl p-6 text-center transform hover:scale-105 transition-transform">
+                            <div class="text-4xl font-black text-green-400 mb-2" id="final-correct">0</div>
+                            <div class="text-sm font-bold uppercase tracking-wider text-gray-300">Benar</div>
+                        </div>
+                        <div class="glass rounded-2xl p-6 text-center transform hover:scale-105 transition-transform">
+                            <div class="text-4xl font-black text-red-400 mb-2" id="final-wrong">0</div>
+                            <div class="text-sm font-bold uppercase tracking-wider text-gray-300">Salah</div>
+                        </div>
+                        <div class="glass rounded-2xl p-6 text-center transform hover:scale-105 transition-transform">
+                            <div class="text-4xl font-black text-yellow-400 mb-2" id="final-unanswered">0</div>
+                            <div class="text-sm font-bold uppercase tracking-wider text-gray-300">Kosong</div>
+                        </div>
+                        <div class="glass rounded-2xl p-6 text-center transform hover:scale-105 transition-transform border-2 border-blue-500">
+                            <div class="text-4xl font-black text-blue-400 mb-2" id="final-score">0</div>
+                            <div class="text-sm font-bold uppercase tracking-wider text-gray-300">Nilai</div>
+                        </div>
+                    </div>
+
+                    <!-- Grade Badge -->
+                    <div class="mt-6 text-center">
+                        <div id="grade-badge" class="inline-block px-8 py-4 rounded-full text-2xl font-black">
+                            <!-- Grade will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="mt-8 space-y-3">
+                        <button onclick="reviewAnswers()" class="btn-glass primary w-full flex items-center justify-center gap-3 py-3">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Tinjau Jawaban</span>
+                        </button>
+                        <button onclick="showLeaderboard()" class="btn-glass w-full flex items-center justify-center gap-3 py-3">
+                            <i class="fas fa-trophy text-yellow-400"></i>
+                            <span>Peringkat</span>
+                        </button>
+                        <button onclick="printCertificate()" class="btn-glass w-full flex items-center justify-center gap-3 py-3">
+                            <i class="fas fa-certificate text-purple-400"></i>
+                            <span>Sertifikat</span>
+                        </button>
+                        <button onclick="buyBook()" class="btn-glass danger w-full flex items-center justify-center gap-3 py-3">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Beli Buku TKA</span>
+                        </button>
+                        <button onclick="restartQuiz()" class="btn-glass success w-full flex items-center justify-center gap-3 py-3">
+                            <i class="fas fa-redo"></i>
+                            <span>Ulangi Tes</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats & Map -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Statistics -->
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-blue-400"></i>
+                            Statistik Detail
+                        </h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="stats-card text-center p-4">
+                                <div class="text-3xl font-bold text-green-400 mb-1" id="stat-correct">0</div>
+                                <div class="text-xs text-gray-400 uppercase">Benar</div>
+                            </div>
+                            <div class="stats-card text-center p-4">
+                                <div class="text-3xl font-bold text-red-400 mb-1" id="stat-wrong">0</div>
+                                <div class="text-xs text-gray-400 uppercase">Salah</div>
+                            </div>
+                            <div class="stats-card text-center p-4">
+                                <div class="text-3xl font-bold text-yellow-400 mb-1" id="stat-unanswered">0</div>
+                                <div class="text-xs text-gray-400 uppercase">Kosong</div>
+                            </div>
+                            <div class="stats-card text-center p-4">
+                                <div class="text-3xl font-bold text-blue-400 mb-1" id="stat-score">0</div>
+                                <div class="text-xs text-gray-400 uppercase">Nilai</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-4 bg-blue-500/10 rounded-lg border border-blue-500/30">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-300">Akurasi:</span>
+                                <span id="accuracy" class="font-bold text-green-400">0%</span>
+                            </div>
+                            <div class="mt-2 progress-bar">
+                                <div id="accuracy-bar" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Map -->
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i class="fas fa-th text-purple-400"></i>
+                            Peta Soal
+                        </h3>
+                        <div id="result-question-map" class="grid grid-cols-5 gap-3 mb-4">
+                            <!-- Question numbers will be generated here -->
+                        </div>
+                        <div class="mt-4 text-xs text-gray-300 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-green-500/30 border border-green-500"></div>
+                                <span>Benar</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-red-500/30 border border-red-500"></div>
+                                <span>Salah</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-white/10 border border-white/30"></div>
+                                <span>Kosong</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-4">
+                        <button onclick="closeResult()" class="btn-glass secondary flex-1 flex items-center justify-center gap-3 py-4">
+                            <i class="fas fa-times"></i>
+                            <span>Tutup</span>
+                        </button>
+                        <button onclick="restartQuiz()" class="btn-glass success flex-1 flex items-center justify-center gap-3 py-4">
+                            <i class="fas fa-redo"></i>
+                            <span>Ulangi Tes</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content p-8 md:p-12 max-w-5xl">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+                    <i class="fas fa-search mr-3"></i>Tinjau Jawaban
+                </h2>
+                <button onclick="closeReview()" class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="review-container" class="space-y-6 max-h-[60vh] overflow-y-auto pr-4">
+                <!-- Review items will be generated here -->
+            </div>
+            
+            <div class="mt-8 flex justify-center">
+                <button onclick="closeReview()" class="btn-glass primary px-10 py-4">
+                    <i class="fas fa-check mr-2"></i>SELESAI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-modal" class="modal">
+        <div class="modal-content p-8 md:p-12 max-w-3xl">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">
+                    <i class="fas fa-trophy mr-3"></i>Papan Peringkat
+                </h2>
+                <button onclick="closeLeaderboard()" class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-white/10">
+                            <th class="p-4 text-left text-gray-300 font-bold">Peringkat</th>
+                            <th class="p-4 text-left text-gray-300 font-bold">Nama</th>
+                            <th class="p-4 text-left text-gray-300 font-bold">Sekolah</th>
+                            <th class="p-4 text-center text-gray-300 font-bold">Nilai</th>
+                            <th class="p-4 text-center text-gray-300 font-bold">Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Leaderboard data will be generated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-8 flex justify-center">
+                <button onclick="closeLeaderboard()" class="btn-glass secondary px-10 py-4">
+                    <i class="fas fa-times mr-2"></i>TUTUP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructions-modal" class="modal">
+        <div class="modal-content p-8 md:p-12 max-w-3xl">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+                    <i class="fas fa-info-circle mr-3"></i>Petunjuk Penggunaan
+                </h2>
+                <button onclick="closeInstructions()" class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6 text-gray-300">
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-bold text-xl mb-3 text-white"><i class="fas fa-clock mr-2"></i>Waktu</h3>
+                    <p>Anda memiliki <strong class="text-yellow-400">45 menit</strong> untuk menyelesaikan 50 soal. Timer akan berjalan otomatis. Jika waktu habis, tes akan otomatis disubmit.</p>
+                </div>
+                
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-bold text-xl mb-3 text-white"><i class="fas fa-list-ol mr-2"></i>Cara Pengerjaan</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>Pilih satu jawaban yang paling tepat untuk setiap soal</li>
+                        <li>Gunakan tombol <strong>SEBELUMNYA</strong> dan <strong>SELANJUTNYA</strong> untuk navigasi</li>
+                        <li>Anda bisa menandai soal untuk ditinjau menggunakan tombol <i class="fas fa-flag"></i></li>
+                        <li>Setelah selesai, klik tombol <strong class="text-green-400">SELESAI</strong> untuk melihat hasil</li>
+                        <li>Di halaman hasil, Anda bisa melihat statistik, peta soal, dan berbagai aksi</li>
+                    </ul>
+                </div>
+                
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-bold text-xl mb-3 text-white"><i class="fas fa-star mr-2"></i>Pembobotan</h3>
+                    <p>Setiap soal bernilai <strong class="text-green-400">2 poin</strong>. Total nilai maksimal adalah <strong class="text-blue-400">100</strong>. Tidak ada pengurangan untuk jawaban salah.</p>
+                </div>
+                
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-bold text-xl mb-3 text-white"><i class="fas fa-shield-alt mr-2"></i>Tips</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>Kerjakan soal yang mudah terlebih dahulu</li>
+                        <li>Gunakan sisa waktu untuk mengecek kembali soal yang ditandai</li>
+                        <li>Klik tombol SELESAI hanya jika Anda sudah yakin dengan semua jawaban</li>
+                        <li>Pastikan koneksi internet stabil selama tes berlangsung</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button onclick="closeInstructions()" class="btn-glass primary px-10 py-4">
+                    <i class="fas fa-check mr-2"></i>SAYA MENGERTI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // DATA SOAL - 50 SOAL MATEMATIKA KELAS 6
+        // =============================================
+        const quizData = [
+            // Soal 1-10: FPB dan KPK
+            {
+                id: 1,
+                question: "FPB dari 24 dan 36 adalah ...",
+                options: ["6", "12", "8", "4"],
+                correct: 1,
+                explanation: "Faktorisasi prima: 24=2³×3, 36=2²×3² → FPB=2²×3=12"
+            },
+            {
+                id: 2,
+                question: "KPK dari 12 dan 18 adalah ...",
+                options: ["36", "24", "72", "48"],
+                correct: 0,
+                explanation: "Faktorisasi prima: 12=2²×3, 18=2×3² → KPK=2²×3²=36"
+            },
+            {
+                id: 3,
+                question: "KPK dari 15, 20, dan 30 adalah ...",
+                options: ["60", "120", "90", "150"],
+                correct: 0,
+                explanation: "15=3×5, 20=2²×5, 30=2×3×5 → KPK=2²×3×5=60"
+            },
+            {
+                id: 4,
+                question: "FPB dari 45 dan 60 adalah ...",
+                options: ["15", "5", "3", "9"],
+                correct: 0,
+                explanation: "45=3²×5, 60=2²×3×5 → FPB=3×5=15"
+            },
+            {
+                id: 5,
+                question: "Bilangan terkecil yang bisa dibagi 6 dan 8 adalah ...",
+                options: ["24", "48", "12", "36"],
+                correct: 0,
+                explanation: "KPK dari 6 dan 8 adalah 24"
+            },
+            {
+                id: 6,
+                question: "FPB dari 56 dan 98 adalah ...",
+                options: ["14", "7", "28", "42"],
+                correct: 0,
+                explanation: "56=2³×7, 98=2×7² → FPB=2×7=14"
+            },
+            {
+                id: 7,
+                question: "KPK dari 9, 12, dan 15 adalah ...",
+                options: ["180", "90", "60", "120"],
+                correct: 0,
+                explanation: "9=3², 12=2²×3, 15=3×5 → KPK=2²×3²×5=180"
+            },
+            {
+                id: 8,
+                question: "Dua pompa bersiaran bersama. Pompa A menyala setiap 4 menit, pompa B setiap 6 menit. Setelah berapa menit kedua pompa menyala bersamaan?",
+                options: ["12 menit", "10 menit", "8 menit", "6 menit"],
+                correct: 0,
+                explanation: "KPK dari 4 dan 6 adalah 12 menit"
+            },
+            {
+                id: 9,
+                question: "Sebuah taman berbentuk persegi panjang dengan panjang 24 m dan lebar 18 m. Ingin ditanami pohon di setiap sudut dan jarak antar pohon sama. Jarak antar pohon yang mungkin adalah ...",
+                options: ["6 m", "8 m", "4 m", "2 m"],
+                correct: 0,
+                explanation: "Jarak antar pohon harus faktor dari panjang dan lebar. FPB(24,18)=6 m"
+            },
+            {
+                id: 10,
+                question: "Kelipatan persekutuan dari 8 dan 12 yang terkecil adalah ...",
+                options: ["24", "48", "36", "12"],
+                correct: 0,
+                explanation: "KPK dari 8 dan 12 adalah 24"
+            },
+
+            // Soal 11-20: Kubus dan Balok (volume, luas permukaan, diagonal)
+            {
+                id: 11,
+                question: "Volume kubus dengan rusuk 8 cm adalah ...",
+                options: ["512 cm³", "256 cm³", "384 cm³", "128 cm³"],
+                correct: 0,
+                explanation: "Volume = rusuk³ = 8³ = 512 cm³"
+            },
+            {
+                id: 12,
+                question: "Luas permukaan kubus dengan rusuk 6 cm adalah ...",
+                options: ["216 cm²", "180 cm²", "200 cm²", "196 cm²"],
+                correct: 0,
+                explanation: "Luas permukaan = 6 × rusuk² = 6 × 36 = 216 cm²"
+            },
+            {
+                id: 13,
+                question: "Volume balok dengan panjang 10 cm, lebar 5 cm, tinggi 3 cm adalah ...",
+                options: ["150 cm³", "180 cm³", "120 cm³", "200 cm³"],
+                correct: 0,
+                explanation: "Volume = p × l × t = 10 × 5 × 3 = 150 cm³"
+            },
+            {
+                id: 14,
+                question: "Luas permukaan balok dengan p=8 cm, l=5 cm, t=2 cm adalah ...",
+                options: ["132 cm²", "140 cm²", "160 cm²", "120 cm²"],
+                correct: 0,
+                explanation: "Luas permukaan = 2×(p×l + p×t + l×t) = 2×(40+16+10)=2×66=132 cm²"
+            },
+            {
+                id: 15,
+                question: "Panjang rusuk kubus jika volumenya 343 cm³ adalah ...",
+                options: ["7 cm", "8 cm", "9 cm", "6 cm"],
+                correct: 0,
+                explanation: "Volume = rusuk³ → rusuk = ³√343 = 7 cm"
+            },
+            {
+                id: 16,
+                question: "Diagonal ruang balok dengan p=3 cm, l=4 cm, t=12 cm adalah ...",
+                options: ["13 cm", "12 cm", "15 cm", "10 cm"],
+                correct: 0,
+                explanation: "Diagonal ruang = √(p²+l²+t²) = √(9+16+144)=√169=13 cm"
+            },
+            {
+                id: 17,
+                question: "Jika volume kubus 1.728 cm³, maka luas permukaan kubus tersebut adalah ...",
+                options: ["864 cm²", "432 cm²", "648 cm²", "1.296 cm²"],
+                correct: 0,
+                explanation: "Rusuk = ³√1728 = 12 cm. Luas permukaan = 6×12² = 6×144 = 864 cm²"
+            },
+            {
+                id: 18,
+                question: "Sebuah balok berukuran p=7 cm, l=4 cm, t=2 cm. Berapakah volume balok tersebut?",
+                options: ["56 cm³", "48 cm³", "64 cm³", "72 cm³"],
+                correct: 0,
+                explanation: "Volume = 7×4×2 = 56 cm³"
+            },
+            {
+                id: 19,
+                question: "Diagonal sisi atas balok dengan panjang 10 cm dan lebar 6 cm adalah ...",
+                options: ["√136 cm", "√100 cm", "√144 cm", "√160 cm"],
+                correct: 0,
+                explanation: "Diagonal sisi atas = √(p²+l²) = √(100+36)=√136 cm"
+            },
+            {
+                id: 20,
+                question: "Sebuah kubus memiliki luas permukaan 150 cm². Maka volume kubus tersebut adalah ...",
+                options: ["125 cm³", "216 cm³", "64 cm³", "343 cm³"],
+                correct: 0,
+                explanation: "Luas permukaan = 6×rusuk² → rusuk²=25 → rusuk=5 cm. Volume = 5³=125 cm³"
+            },
+
+            // Soal 21-30: Diskon
+            {
+                id: 21,
+                question: "Harga sebuah buku Rp50.000. Jika diberi diskon 10%, harga setelah diskon adalah ...",
+                options: ["Rp45.000", "Rp40.000", "Rp48.000", "Rp42.000"],
+                correct: 0,
+                explanation: "Diskon = 10% × 50.000 = 5.000. Harga setelah diskon = 50.000 - 5.000 = 45.000"
+            },
+            {
+                id: 22,
+                question: "Setelah diskon 20%, harga sebuah sepeda menjadi Rp800.000. Berapakah harga sepeda sebelum diskon?",
+                options: ["Rp1.000.000", "Rp960.000", "Rp850.000", "Rp900.000"],
+                correct: 0,
+                explanation: "Harga awal × 80% = 800.000 → Harga awal = 800.000/0,8 = 1.000.000"
+            },
+            {
+                id: 23,
+                question: "Diskon 15% dari Rp120.000 adalah ...",
+                options: ["Rp18.000", "Rp15.000", "Rp12.000", "Rp20.000"],
+                correct: 0,
+                explanation: "Diskon = 15% × 120.000 = 0,15 × 120.000 = 18.000"
+            },
+            {
+                id: 24,
+                question: "Harga celana Rp150.000. Jika beli 2 celana, berapa total yang harus dibayar setelah diskon 10%?",
+                options: ["Rp270.000", "Rp300.000", "Rp240.000", "Rp330.000"],
+                correct: 0,
+                explanation: "Total sebelum diskon = 2×150.000 = 300.000. Diskon 10% = 30.000. Total bayar = 270.000"
+            },
+            {
+                id: 25,
+                question: "Setelah diskon 25%, harga TV menjadi Rp1.500.000. Berapakah diskon yang diberikan?",
+                options: ["Rp500.000", "Rp375.000", "Rp450.000", "Rp600.000"],
+                correct: 0,
+                explanation: "Harga awal = 1.500.000 / 0,75 = 2.000.000. Diskon = 2.000.000 - 1.500.000 = 500.000"
+            },
+            {
+                id: 26,
+                question: "Diskon 30% dari harga Rp200.000 sama dengan ...",
+                options: ["Rp60.000", "Rp50.000", "Rp70.000", "Rp40.000"],
+                correct: 0,
+                explanation: "Diskon = 30% × 200.000 = 0,3 × 200.000 = 60.000"
+            },
+            {
+                id: 27,
+                question: "Harga sepatu sebelumnya Rp250.000. Sekarang discounted 20%. Berapakah harga sekarang?",
+                options: ["Rp200.000", "Rp220.000", "Rp180.000", "Rp210.000"],
+                correct: 0,
+                explanation: "Harga sekarang = 250.000 × 80% = 250.000 × 0,8 = 200.000"
+            },
+            {
+                id: 28,
+                question: "Jika diskon 15% dari harga barang adalah Rp45.000, maka harga barang tersebut adalah ...",
+                options: ["Rp300.000", "Rp250.000", "Rp350.000", "Rp200.000"],
+                correct: 0,
+                explanation: "15% × harga = 45.000 → harga = 45.000 / 0,15 = 300.000"
+            },
+            {
+                id: 29,
+                question: "Sebuah toko memberikan diskon 10% untuk pembelian di atas Rp500.000. Jika Rina membayar Rp540.000, berapakah nilai pembeliannya sebelum diskon?",
+                options: ["Rp600.000", "Rp550.000", "Rp500.000", "Rp650.000"],
+                correct: 0,
+                explanation: "Setelah diskon 10%: harga × 0,9 = 540.000 → harga = 540.000 / 0,9 = 600.000"
+            },
+            {
+                id: 30,
+                question: "Harga sebuah laptop Rp8.000.000. Jika mendapat diskon 12,5%, harga yang harus dibayar adalah ...",
+                options: ["Rp7.000.000", "Rp6.500.000", "Rp7.200.000", "Rp6.800.000"],
+                correct: 0,
+                explanation: "Diskon = 12,5% × 8.000.000 = 1.000.000. Harga bayar = 8.000.000 - 1.000.000 = 7.000.000"
+            },
+
+            // Soal 31-40: Jarak, Waktu, Kecepatan
+            {
+                id: 31,
+                question: "Sebuah mobil bergerak dengan kecepatan 60 km/jam. Berapa jarak yang ditempuh dalam 3 jam?",
+                options: ["180 km", "120 km", "90 km", "150 km"],
+                correct: 0,
+                explanation: "Jarak = kecepatan × waktu = 60 × 3 = 180 km"
+            },
+            {
+                id: 32,
+                question: "Jarak antara dua kota adalah 240 km. Jika ditempuh dengan kecepatan 80 km/jam, berapa waktu yang dibutuhkan?",
+                options: ["3 jam", "4 jam", "2 jam", "5 jam"],
+                correct: 0,
+                explanation: "Waktu = jarak / kecepatan = 240 / 80 = 3 jam"
+            },
+            {
+                id: 33,
+                question: "Seorang bersepeda menempuh jarak 15 km dalam 0,5 jam. Berapakah kecepatan bersepedanya?",
+                options: ["30 km/jam", "25 km/jam", "20 km/jam", "35 km/jam"],
+                correct: 0,
+                explanation: "Kecepatan = jarak / waktu = 15 / 0,5 = 30 km/jam"
+            },
+            {
+                id: 34,
+                question: "Kereta berangkat pukul 08.00 dan tiba di tujuan pukul 11.00. Jika jarak yang ditempuh 360 km, kecepatan kereta adalah ...",
+                options: ["120 km/jam", "90 km/jam", "100 km/jam", "80 km/jam"],
+                correct: 0,
+                explanation: "Waktu = 3 jam. Kecepatan = 360 km / 3 jam = 120 km/jam"
+            },
+            {
+                id: 35,
+                question: "Sebuah pesawat terbang dengan kecepatan 900 km/jam. Berapa jarak yang ditempuh dalam 2 jam 30 menit?",
+                options: ["2.250 km", "1.800 km", "1.500 km", "2.000 km"],
+                correct: 0,
+                explanation: "2 jam 30 menit = 2,5 jam. Jarak = 900 × 2,5 = 2.250 km"
+            },
+            {
+                id: 36,
+                question: "Jika berjalan dengan kecepatan 5 km/jam, berapa waktu yang dibutuhkan untuk menempuh jarak 2,5 km?",
+                options: ["0,5 jam", "1 jam", "0,25 jam", "0,75 jam"],
+                correct: 0,
+                explanation: "Waktu = jarak / kecepatan = 2,5 / 5 = 0,5 jam (30 menit)"
+            },
+            {
+                id: 37,
+                question: "Jarak kota A ke kota B adalah 480 km. Mobil berangkat pukul 06.00 dan tiba pukul 12.00. Kecepatan mobil adalah ...",
+                options: ["80 km/jam", "60 km/jam", "100 km/jam", "90 km/jam"],
+                correct: 0,
+                explanation: "Waktu = 6 jam. Kecepatan = 480 / 6 = 80 km/jam"
+            },
+            {
+                id: 38,
+                question: "Sebuah kapal berlayar dengan kecepatan 25 knot. Jika 1 knot = 1,852 km/jam, berapa jarak yang ditempuh dalam 4 jam?",
+                options: ["185,2 km", "200 km", "150 km", "100 km"],
+                correct: 0,
+                explanation: "Kecepatan = 25 × 1,852 = 46,3 km/jam. Jarak = 46,3 × 4 = 185,2 km"
+            },
+            {
+                id: 39,
+                question: "Waktu tempuh dari rumah ke sekolah adalah 20 menit dengan kecepatan 15 km/jam. Berapakah jarak rumah ke sekolah?",
+                options: ["5 km", "10 km", "8 km", "6 km"],
+                correct: 0,
+                explanation: "20 menit = 1/3 jam. Jarak = 15 × (1/3) = 5 km"
+            },
+            {
+                id: 40,
+                question: "Jika kecepatan dipercepat dari 40 km/jam menjadi 60 km/jam, berapa persen peningkatan kecepatannya?",
+                options: ["50%", "25%", "33,33%", "20%"],
+                correct: 0,
+                explanation: "Peningkatan = 60-40=20. Persentase = (20/40)×100% = 50%"
+            },
+
+            // Soal 41-50: Operasi Hitung Campuran
+            {
+                id: 41,
+                question: "Hasil dari 5² × 8 + 2 ÷ 8 ÷ 6 adalah ...",
+                options: ["200,0417", "200,042", "200", "201"],
+                correct: 0,
+                explanation: "5²=25; 25×8=200; 2÷8=0,25; 0,25÷6≈0,04167; 200+0,04167=200,04167"
+            },
+            {
+                id: 42,
+                question: "Nilai dari 3⁴ - 2 × 5 + 10 ÷ 2 adalah ...",
+                options: ["76", "81", "66", "71"],
+                correct: 0,
+                explanation: "3⁴=81; 2×5=10; 10÷2=5; 81-10+5=76"
+            },
+            {
+                id: 43,
+                question: "Hasil dari (6 + 2) × 3 - 4 ÷ 2 adalah ...",
+                options: ["22", "20", "24", "26"],
+                correct: 0,
+                explanation: "Kurung dulu: 6+2=8; 8×3=24; 4÷2=2; 24-2=22"
+            },
+            {
+                id: 44,
+                question: "5² + 3³ - 4 × 2 = ...",
+                options: ["44", "42", "40", "38"],
+                correct: 0,
+                explanation: "5²=25, 3³=27, 4×2=8 → 25+27-8=44"
+            },
+            {
+                id: 45,
+                question: "Nilai dari 12 ÷ 3 × 2 + 4² adalah ...",
+                options: ["24", "20", "28", "32"],
+                correct: 0,
+                explanation: "12÷3=4; 4×2=8; 4²=16; 8+16=24"
+            },
+            {
+                id: 46,
+                question: "Hasil dari 8² - 6 × 3 + 15 ÷ 3 adalah ...",
+                options: ["51", "49", "53", "55"],
+                correct: 0,
+                explanation: "8²=64; 6×3=18; 15÷3=5; 64-18+5=51"
+            },
+            {
+                id: 47,
+                question: "9² + 3 × 4 - 6 ÷ 2 = ?",
+                options: ["90", "88", "86", "84"],
+                correct: 0,
+                explanation: "9²=81; 3×4=12; 6÷2=3; 81+12-3=90"
+            },
+            {
+                id: 48,
+                question: "Nilai dari (10 - 4) × 5 + 8 ÷ 2 = ?",
+                options: ["34", "36", "38", "40"],
+                correct: 0,
+                explanation: "10-4=6; 6×5=30; 8÷2=4; 30+4=34"
+            },
+            {
+                id: 49,
+                question: "6² + 4 × 5 - 8 ÷ 2 = ?",
+                options: ["52", "54", "56", "58"],
+                correct: 0,
+                explanation: "6²=36; 4×5=20; 8÷2=4; 36+20-4=52"
+            },
+            {
+                id: 50,
+                question: "2⁵ + 3 × 5 - 10 ÷ 2 = ?",
+                options: ["42", "40", "38", "36"],
+                correct: 0,
+                explanation: "2⁵=32; 3×5=15; 10÷2=5; 32+15-5=42"
+            }
+        ];
+
+        // =============================================
+        // STATE & VARIABEL
+        // =============================================
+        let currentSoal = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let timerInterval;
+        let seconds = 2700; // 45 menit = 2700 detik
+        let quizActive = false;
+        let namaSiswa = "";
+        let asalSekolah = "";
+        let markedForReview = new Array(quizData.length).fill(false);
+        let warningShown = false;
+
+        // Leaderboard dummy data
+        const leaderboardData = [
+            { name: "Ahmad Fauzi", school: "SDN 01 Jakarta", score: 100, time: "12:34" },
+            { name: "Budi Santoso", school: "SDN 02 Bandung", score: 98, time: "13:12" },
+            { name: "Citra Dewi", school: "SDN 03 Surabaya", score: 96, time: "14:05" },
+            { name: "Dian Prasetyo", school: "SDN 04 Yogyakarta", score: 94, time: "12:45" },
+            { name: "Eka Putri", school: "SDN 05 Semarang", score: 92, time: "13:30" },
+            { name: "Fajar Nugraha", school: "SDN 06 Malang", score: 90, time: "14:20" },
+            { name: "Gita Nirmala", school: "SDN 07 Denpasar", score: 88, time: "12:15" },
+            { name: "Hadi Pranata", school: "SDN 08 Medan", score: 86, time: "13:45" },
+            { name: "Indah Permata", school: "SDN 09 Makassar", score: 84, time: "14:10" },
+            { name: "Joko Widodo", school: "SDN 10 Palembang", score: 82, time: "13:00" }
+        ];
+
+        // =============================================
+        // FUNGSI UTAMA
+        // =============================================
+        function startQuiz() {
+            namaSiswa = document.getElementById('nama-siswa').value.trim();
+            asalSekolah = document.getElementById('asal-sekolah').value.trim();
+
+            if (!namaSiswa || !asalSekolah) {
+                alert("Harap isi Nama Lengkap dan Asal Sekolah!");
+                return;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('quiz-nama', namaSiswa);
+            localStorage.setItem('quiz-sekolah', asalSekolah);
+
+            // Update display
+            document.getElementById('display-nama').textContent = namaSiswa;
+            document.getElementById('display-sekolah').textContent = asalSekolah;
+
+            // Show quiz screen
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            // Initialize
+            currentSoal = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            markedForReview = new Array(quizData.length).fill(false);
+            seconds = 2700;
+            quizActive = true;
+            warningShown = false;
+            
+            renderQuestion();
+            startTimer();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (quizActive && seconds > 0) {
+                    seconds--;
+                    updateTimerDisplay();
+                    
+                    // Warning when 5 minutes left
+                    if (seconds <= 300 && !warningShown) {
+                        showTimerWarning();
+                        warningShown = true;
+                    }
+                    
+                    if (seconds <= 0) {
+                        clearInterval(timerInterval);
+                        submitQuiz();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            document.getElementById('timer').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            // Change color when less than 5 minutes
+            if (seconds <= 300) {
+                document.getElementById('timer').parentElement.classList.add('animate-pulse');
+            }
+        }
+
+        function showTimerWarning() {
+            const alertDiv = document.getElementById('timer-alert');
+            if (alertDiv) {
+                alertDiv.classList.remove('hidden');
+                alertDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function renderQuestion() {
+            const soal = quizData[currentSoal];
+            
+            // Update question number
+            document.getElementById('current-question').textContent = currentSoal + 1;
+            document.getElementById('total-questions').textContent = quizData.length;
+            document.getElementById('question-number').textContent = currentSoal + 1;
+            
+            // Render question text
+            document.getElementById('question-text').innerHTML = soal.question;
+            
+            // Render options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            soal.options.forEach((option, index) => {
+                const isSelected = userAnswers[currentSoal] === index;
+                
+                const optionCard = document.createElement('div');
+                optionCard.className = `option-card ${isSelected ? 'selected' : ''}`;
+                optionCard.onclick = () => quizActive && selectOption(index);
+                
+                optionCard.innerHTML = `
+                    <div class="option-indicator">${String.fromCharCode(65 + index)}</div>
+                    <div class="flex-1 text-gray-100">${option}</div>
+                    ${isSelected ? '<div class="check-icon"><i class="fas fa-check"></i></div>' : ''}
+                `;
+                
+                optionsContainer.appendChild(optionCard);
+            });
+            
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn'); 
+            const markBtn = document.getElementById('mark-btn');
+            
+            prevBtn.disabled = currentSoal === 0;
+            nextBtn.disabled = currentSoal === quizData.length - 1; 
+            
+            // Update mark button icon
+            if (markedForReview[currentSoal]) {
+                markBtn.innerHTML = '<i class="fas fa-flag-checkered text-yellow-400"></i>';
+                markBtn.classList.add('text-yellow-400');
+            } else {
+                markBtn.innerHTML = '<i class="fas fa-flag"></i>';
+                markBtn.classList.remove('text-yellow-400');
+            }
+            
+            // Update progress
+            const progress = ((currentSoal + 1) / quizData.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `${Math.round(progress)}%`;
+        }
+
+        function selectOption(index) {
+            userAnswers[currentSoal] = index;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentSoal > 0) {
+                currentSoal--;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (currentSoal < quizData.length - 1) {
+                currentSoal++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function skipQuestion() {
+            if (currentSoal < quizData.length - 1) {
+                currentSoal++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function markForReview() {
+            markedForReview[currentSoal] = !markedForReview[currentSoal];
+            const markBtn = document.getElementById('mark-btn');
+            if (markedForReview[currentSoal]) {
+                markBtn.innerHTML = '<i class="fas fa-flag-checkered text-yellow-400"></i>';
+                markBtn.classList.add('text-yellow-400');
+            } else {
+                markBtn.innerHTML = '<i class="fas fa-flag"></i>';
+                markBtn.classList.remove('text-yellow-400');
+            }
+        }
+
+        function submitQuiz() {
+            if (!quizActive) return;
+            
+            quizActive = false;
+            clearInterval(timerInterval);
+            
+            // Calculate results
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer === null) {
+                    unanswered++;
+                } else if (answer === quizData[index].correct) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+            
+            const score = correct * 2;
+            const accuracy = Math.round((correct / quizData.length) * 100);
+            
+            // Update result modal
+            document.getElementById('final-correct').textContent = correct;
+            document.getElementById('final-wrong').textContent = wrong;
+            document.getElementById('final-unanswered').textContent = unanswered;
+            document.getElementById('final-score').textContent = score;
+            
+            // Update stats
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-unanswered').textContent = unanswered;
+            document.getElementById('stat-score').textContent = score;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            document.getElementById('accuracy-bar').style.width = accuracy + '%';
+            
+            // Grade badge
+            const gradeBadge = document.getElementById('grade-badge');
+            let gradeText = '';
+            let gradeClass = '';
+            
+            if (score >= 90) {
+                gradeText = 'A+ • SANGAT LUAR BIASA';
+                gradeClass = 'bg-gradient-to-r from-green-500 to-emerald-600 text-white';
+            } else if (score >= 80) {
+                gradeText = 'A • LUAR BIASA';
+                gradeClass = 'bg-gradient-to-r from-blue-500 to-cyan-600 text-white';
+            } else if (score >= 70) {
+                gradeText = 'B • SANGAT BAIK';
+                gradeClass = 'bg-gradient-to-r from-yellow-500 to-amber-600 text-white';
+            } else if (score >= 60) {
+                gradeText = 'C • CUKUP';
+                gradeClass = 'bg-gradient-to-r from-orange-500 to-orange-600 text-white';
+            } else {
+                gradeText = 'D • PERLU PERBAIKAN';
+                gradeClass = 'bg-gradient-to-r from-red-500 to-rose-600 text-white';
+            }
+            
+            gradeBadge.textContent = gradeText;
+            gradeBadge.className = `inline-block px-8 py-4 rounded-full text-xl font-black ${gradeClass}`;
+            
+            // Generate result question map
+            const mapContainer = document.getElementById('result-question-map');
+            mapContainer.innerHTML = '';
+            
+            for (let i = 0; i < quizData.length; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'question-map-btn';
+                btn.textContent = i + 1;
+                
+                if (userAnswers[i] !== null) {
+                    if (userAnswers[i] === quizData[i].correct) {
+                        btn.classList.add('answered');
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                }
+                
+                if (markedForReview[i]) {
+                    btn.style.borderColor = '#fbbf24';
+                    btn.style.color = '#fbbf24';
+                }
+                
+                btn.onclick = () => showReviewSingle(i);
+                
+                mapContainer.appendChild(btn);
+            }
+            
+            // Show result modal
+            document.getElementById('result-modal').classList.add('active');
+        }
+
+        function showReviewSingle(index) {
+            const soal = quizData[index];
+            const userAnswer = userAnswers[index];
+            const isCorrect = userAnswer === soal.correct;
+            const isUnanswered = userAnswer === null;
+            
+            const container = document.getElementById('review-container');
+            container.innerHTML = '';
+            
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'glass rounded-xl p-6';
+            
+            reviewItem.innerHTML = `
+                <div class="mb-4">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-blue-500/30 text-blue-300 px-3 py-1 rounded-full text-sm font-bold">
+                            Soal ${index + 1}
+                        </span>
+                        ${isCorrect ? 
+                            '<span class="bg-green-500/30 text-green-300 px-3 py-1 rounded-full text-sm font-bold"><i class="fas fa-check mr-1"></i> Benar</span>' : 
+                            isUnanswered ? 
+                            '<span class="bg-yellow-500/30 text-yellow-300 px-3 py-1 rounded-full text-sm font-bold"><i class="fas fa-question mr-1"></i> Tidak Dijawab</span>' : 
+                            '<span class="bg-red-500/30 text-red-300 px-3 py-1 rounded-full text-sm font-bold"><i class="fas fa-times mr-1"></i> Salah</span>'
+                        }
+                        ${markedForReview[index] ? '<span class="bg-purple-500/30 text-purple-300 px-3 py-1 rounded-full text-sm font-bold"><i class="fas fa-flag mr-1"></i> Ditandai</span>' : ''}
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-4">${soal.question}</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                        ${soal.options.map((opt, optIdx) => {
+                            let optionClass = 'border-white/10 bg-white/5';
+                            let icon = '';
+                            
+                            if (optIdx === soal.correct) {
+                                optionClass = 'border-green-500 bg-green-500/20';
+                                icon = '<i class="fas fa-check-circle text-green-400 ml-2"></i>';
+                            } else if (userAnswer === optIdx && !isCorrect) {
+                                optionClass = 'border-red-500 bg-red-500/20';
+                                icon = '<i class="fas fa-times-circle text-red-400 ml-2"></i>';
+                            } else if (userAnswer === optIdx && isCorrect) {
+                                optionClass = 'border-green-500 bg-green-500/20';
+                                icon = '<i class="fas fa-check-circle text-green-400 ml-2"></i>';
+                            }
+                            
+                            return `
+                                <div class="p-4 rounded-lg border ${optionClass}">
+                                    <div class="flex items-center">
+                                        <span class="font-bold ${optIdx === soal.correct ? 'text-green-400' : userAnswer === optIdx ? 'text-red-400' : 'text-gray-400'} w-8">
+                                            ${String.fromCharCode(65 + optIdx)}.
+                                        </span>
+                                        <span class="flex-1">${opt}</span>
+                                        ${icon}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <div class="bg-blue-500/10 p-4 rounded-lg border border-blue-500/30">
+                        <div class="text-sm font-bold text-blue-300 mb-2 flex items-center">
+                            <i class="fas fa-lightbulb mr-2"></i> Penjelasan:
+                        </div>
+                        <div class="text-blue-200">${soal.explanation}</div>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(reviewItem);
+            
+            // Show review modal
+            document.getElementById('review-modal').classList.add('active');
+        }
+
+        function reviewAnswers() {
+            closeResult();
+            showReviewSingle(currentSoal);
+        }
+
+        function closeResult() {
+            document.getElementById('result-modal').classList.remove('active');
+        }
+
+        function closeReview() {
+            document.getElementById('review-modal').classList.remove('active');
+        }
+
+        function showLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body');
+            tbody.innerHTML = '';
+            
+            leaderboardData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-white/10 hover:bg-white/5 transition-colors';
+                row.innerHTML = `
+                    <td class="p-4 font-bold ${index < 3 ? 'text-yellow-400' : 'text-gray-300'}">
+                        ${index + 1}
+                        ${index === 0 ? ' <i class="fas fa-crown text-yellow-400"></i>' : ''}
+                        ${index === 1 ? ' <i class="fas fa-medal text-gray-300"></i>' : ''}
+                        ${index === 2 ? ' <i class="fas fa-award text-orange-400"></i>' : ''}
+                    </td>
+                    <td class="p-4 text-gray-200 font-medium">${item.name}</td>
+                    <td class="p-4 text-gray-400">${item.school}</td>
+                    <td class="p-4 text-center font-bold ${item.score >= 90 ? 'text-green-400' : item.score >= 80 ? 'text-blue-400' : 'text-yellow-400'}">${item.score}</td>
+                    <td class="p-4 text-center text-gray-400">${item.time}</td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            document.getElementById('leaderboard-modal').classList.add('active');
+        }
+
+        function closeLeaderboard() {
+            document.getElementById('leaderboard-modal').classList.remove('active');
+        }
+
+        function showInstructions() {
+            document.getElementById('instructions-modal').classList.add('active');
+        }
+
+        function closeInstructions() {
+            document.getElementById('instructions-modal').classList.remove('active');
+        }
+
+        function restartQuiz() {
+            if (confirm("Apakah Anda yakin ingin mengulang tes? Semua jawaban akan direset dan timer akan dimulai ulang.")) {
+                currentSoal = 0;
+                userAnswers = new Array(quizData.length).fill(null);
+                markedForReview = new Array(quizData.length).fill(false);
+                seconds = 2700;
+                quizActive = true;
+                warningShown = false;
+                
+                document.getElementById('result-modal').classList.remove('active');
+                if (document.getElementById('timer-alert')) {
+                    document.getElementById('timer-alert').classList.add('hidden');
+                }
+                renderQuestion();
+                startTimer();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function printCertificate() {
+            const correct = userAnswers.filter((ans, idx) => ans === quizData[idx].correct).length;
+            const score = correct * 2;
+            const date = new Date().toLocaleDateString('id-ID', { 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            });
+            
+            let grade = '';
+            if (score >= 90) grade = 'A+';
+            else if (score >= 80) grade = 'A';
+            else if (score >= 70) grade = 'B';
+            else if (score >= 60) grade = 'C';
+            else grade = 'D';
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Sertifikat - ${namaSiswa}</title>
+                    <style>
+                        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+                        body { 
+                            font-family: 'Inter', sans-serif; 
+                            margin: 0; 
+                            padding: 0; 
+                            min-height: 100vh; 
+                            display: flex; 
+                            align-items: center; 
+                            justify-content: center;
+                            background: #000;
+                            color: #fff;
+                        }
+                        .certificate {
+                            width: 800px;
+                            min-height: 600px;
+                            background: #111;
+                            border-radius: 20px;
+                            box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+                            padding: 60px;
+                            text-align: center;
+                            position: relative;
+                            overflow: hidden;
+                            border: 2px solid #333;
+                        }
+                        .certificate::before {
+                            content: '';
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            right: 0;
+                            height: 10px;
+                            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #f97316);
+                        }
+                        .border-design {
+                            position: absolute;
+                            top: 20px;
+                            left: 20px;
+                            right: 20px;
+                            bottom: 20px;
+                            border: 3px solid #6366f1;
+                            border-radius: 15px;
+                            pointer-events: none;
+                        }
+                        .logo {
+                            width: 120px;
+                            height: 120px;
+                            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                            border-radius: 50%;
+                            margin: 0 auto 30px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 48px;
+                            color: white;
+                            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+                        }
+                        h1 {
+                            font-size: 36px;
+                            color: #fff;
+                            margin-bottom: 10px;
+                            font-weight: 800;
+                            text-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+                        }
+                        h2 {
+                            font-size: 24px;
+                            color: #aaa;
+                            margin-bottom: 40px;
+                            font-weight: 600;
+                        }
+                        .student-name {
+                            font-size: 32px;
+                            color: #6366f1;
+                            font-weight: 800;
+                            margin: 20px 0;
+                            padding: 15px;
+                            border-bottom: 2px solid #333;
+                            border-top: 2px solid #333;
+                            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+                        }
+                        .school-name {
+                            font-size: 20px;
+                            color: #888;
+                            margin-bottom: 40px;
+                        }
+                        .score-container {
+                            display: inline-block;
+                            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                            color: white;
+                            padding: 20px 50px;
+                            border-radius: 50px;
+                            margin: 30px 0;
+                            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+                        }
+                        .score {
+                            font-size: 48px;
+                            font-weight: 800;
+                        }
+                        .grade {
+                            font-size: 24px;
+                            font-weight: 600;
+                            margin-top: 5px;
+                        }
+                        .date {
+                            font-size: 18px;
+                            color: #888;
+                            margin-top: 50px;
+                        }
+                        .footer {
+                            margin-top: 60px;
+                            font-size: 14px;
+                            color: #666;
+                        }
+                        .signature {
+                            display: flex;
+                            justify-content: space-between;
+                            margin-top: 80px;
+                            padding: 0 50px;
+                        }
+                        .signature-box {
+                            text-align: center;
+                            width: 200px;
+                        }
+                        .signature-line {
+                            width: 100%;
+                            height: 1px;
+                            background: #444;
+                            margin: 50px 0 10px;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="certificate">
+                        <div class="border-design"></div>
+                        <div class="logo">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h1>SERTIFIKAT LULUS</h1>
+                        <h2>Tes Kompetensi Akademik Matematika Kelas 6</h2>
+                        
+                        <p style="font-size: 18px; color: #aaa; margin-bottom: 20px;">Diberikan kepada:</p>
+                        <div class="student-name">${namaSiswa}</div>
+                        <div class="school-name">Asal Sekolah: ${asalSekolah}</div>
+                        
+                        <p style="font-size: 18px; color: #aaa; margin-bottom: 10px;">Telah menyelesaikan tes dengan nilai:</p>
+                        <div class="score-container">
+                            <div class="score">${score}</div>
+                            <div class="grade">Grade ${grade}</div>
+                        </div>
+                        
+                        <div class="date">Jakarta, ${date}</div>
+                        
+                        <div class="signature">
+                            <div class="signature-box">
+                                <div class="signature-line"></div>
+                                <div>Panitia Tes</div>
+                            </div>
+                            <div class="signature-box">
+                                <div class="signature-line"></div>
+                                <div>Kepala Sekolah</div>
+                            </div>
+                        </div>
+                        
+                        <div class="footer">
+                            <p>Dardcor AI System • Matematika Kelas 6 • ID: ${Date.now()}</p>
+                        </div>
+                    </div>
+                    <script>window.print();<\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        function buyBook() {
+            const confirmed = confirm("Anda akan diarahkan ke toko buku Matematika Kelas 6. Lanjutkan?");
+            if (confirmed) {
+                showNotification('Fitur ini akan segera diaktifkan', 'info');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 ${type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-blue-500'} text-white`;
+            notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-circle' : type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // =============================================
+        // INITIALIZATION
+        // =============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check localStorage for saved data
+            const savedNama = localStorage.getItem('quiz-nama');
+            const savedSekolah = localStorage.getItem('quiz-sekolah');
+            
+            if (savedNama) document.getElementById('nama-siswa').value = savedNama;
+            if (savedSekolah) document.getElementById('asal-sekolah').value = savedSekolah;
+            
+            // Add enter key support for inputs
+            document.getElementById('nama-siswa').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') document.getElementById('asal-sekolah').focus();
+            });
+            document.getElementById('asal-sekolah').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') startQuiz();
+            });
+            
+            // Add keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!quizActive) return;
+                
+                if (e.key === 'ArrowLeft' && currentSoal > 0) {
+                    prevQuestion();
+                } else if (e.key === 'ArrowRight' && currentSoal < quizData.length - 1) {
+                    nextQuestion();
+                } else if (e.key >= '1' && e.key <= '4') {
+                    const optionIndex = parseInt(e.key) - 1;
+                    if (optionIndex < quizData[currentSoal].options.length) {
+                        selectOption(optionIndex);
+                    }
+                } else if (e.key === 'Enter' && e.ctrlKey) {
+                    submitQuiz();
+                }
+            });
+        });
+
+        // Prevent accidental navigation
+        window.onbeforeunload = function(e) {
+            if (quizActive && userAnswers.some(a => a !== null)) {
+                e.preventDefault();
+                e.returnValue = 'Anda masih dalam sesi ujian. Yakin ingin keluar?';
+                return 'Anda masih dalam sesi ujian. Yakin ingin keluar?';
+            }
+        };
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', () => {
+            clearInterval(timerInterval);
+        });
+    </script>
+</body>
+</html>
